@@ -10,7 +10,7 @@ import { findUnit, loadProjectDoc, units, type Unit } from "../lib/course";
 import { download } from "../lib/download";
 import { useDebouncedSave, useLoaded, useScrollTop, useTitle } from "../lib/hooks";
 import { toProject, type Files, type Project } from "../lib/lesson";
-import { buildStandalone } from "../lib/preview";
+import { buildStandalone, hasNoPage } from "../lib/preview";
 import { href } from "../lib/router";
 import { asContext, codeAsText } from "../lib/tutor";
 import { saveCode, savedCode, store, useStoreVersion, type ProjectRecord } from "../lib/store";
@@ -105,6 +105,8 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
   const passedCount = project.checks.filter((_, i) => results[i]).length;
   /** A unit about servers and tools: the code runs on your computer, so the page has no editor. */
   const computer = unit.runsIn === "computer";
+  // A project with only JavaScript has no page to look at: its result is what the code prints.
+  const scriptOnly = hasNoPage(project.result);
 
   return (
     <div className={computer ? "lesson lesson--computer" : "lesson"} data-view={view}>
@@ -170,7 +172,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
           <p className="step__body">
             {computer
               ? "Each step shows what to do and explains it. Do it on your computer, in your own editor and terminal, then tick the step."
-              : "Each step shows the code to add and explains it. Type it into your editor, look at the result, then tick the step."}{" "}
+              : `Each step shows the code to add and explains it. Type it into your editor, look at the ${scriptOnly ? "console" : "result"}, then tick the step.`}{" "}
             <span className="muted">
               {record.steps.length} of {project.steps.length} steps ticked.
             </span>
@@ -193,7 +195,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
           <section className="step">
             <div className="step__head">
               <span className="step__num">3</span>
-              <h2>Check your page</h2>
+              <h2>{scriptOnly ? "Check your script" : "Check your page"}</h2>
             </div>
             <ul className="checks" aria-label="Checks for the project">
               {project.checks.map((item, i) => (
@@ -291,7 +293,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
 
       {computer ? null : (
         <aside className="lesson__bench" aria-label="Your code and its result">
-          <Bench label="Your code" files={files} fileOrder={project.fileOrder} onChange={setFiles} checks={project.checks} onChecks={setResults} placeholder="Build your page here…" />
+          <Bench label="Your code" files={files} fileOrder={project.fileOrder} onChange={setFiles} checks={project.checks} onChecks={setResults} placeholder={scriptOnly ? "Write your script here…" : "Build your page here…"} />
         </aside>
       )}
       <Tutor what="project" pageId={`project:${unit.id}`} title={`Project of unit ${unit.number}: ${project.title}`} context={tutorContext} files={computer ? {} : files} fileOrder={computer ? [] : project.fileOrder} />

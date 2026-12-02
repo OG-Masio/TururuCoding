@@ -9,6 +9,7 @@ import { Tutor } from "../components/Tutor";
 import { findLesson, lessonAfter, lessonBefore, loadLessonDoc, type LessonInfo } from "../lib/course";
 import { useDebouncedSave, useLoaded, useScrollTop, useTitle } from "../lib/hooks";
 import { toLesson, type Files, type Lesson } from "../lib/lesson";
+import { hasNoPage } from "../lib/preview";
 import { go, href } from "../lib/router";
 import { asContext, codeAsText } from "../lib/tutor";
 import { getPrefs, lessonState, saveCode, savedCode, setLessonState, touchLesson, useStoreVersion } from "../lib/store";
@@ -118,6 +119,8 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
   );
 
   const hasStarter = !isEmpty(lesson.starter);
+  // A lesson with only JavaScript has no page to look at: its result is what the code prints.
+  const scriptOnly = hasNoPage(lesson.answer);
   const passed = lesson.checks.length > 0 && lesson.checks.every((_, i) => checkResults[i]);
 
   const finish = () => {
@@ -213,7 +216,7 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
               {hasStarter
                 ? "Your editor already has the parts you know from earlier lessons. Type the new part of the answer into it."
                 : "Type the answer into your editor. Typing it yourself, line by line, is what makes it stick."}{" "}
-              The result updates while you type.
+              {scriptOnly ? "The console updates while you type." : "The result updates while you type."}
             </p>
             <div className="row">
               <button type="button" className="btn" onClick={() => replaceCode(lesson.answer, "The answer is in your editor.")}>

@@ -15,6 +15,8 @@ No answer is ever hidden. If you would like one click between you and the twist 
 
 Under most twists there is a short list with boxes. The boxes fill in by themselves when your code does what the twist asks. They are there so you know you got it right. They never block you: you can mark a lesson done at any time.
 
+The boxes follow your editor. A moment after you stop typing, your code runs again and the boxes are filled in again. While you look at a lesson, they are also checked every two seconds. In the JavaScript lessons the boxes look at what your code prints, and they call your functions with other numbers than the ones in the lesson.
+
 ## Skip what you already know
 
 Every unit starts with a quick check: one task that uses everything the unit teaches, with its answer. If nothing in it is new to you, skip the unit with one click and move on. Skipped lessons stay open, so you can come back later.
@@ -24,7 +26,9 @@ Every unit starts with a quick check: one task that uses everything the unit tea
 - The colored area is your code. The white area under it is the result. It updates while you type.
 - **Bigger code** and **Bigger result** give one of them the whole space.
 - **Phone**, **Tablet** and **Desktop** show the result at the width of such a screen: 375, 768 or 1200 pixels. A page that is wider than its place is shown smaller, so you always see the whole width. Press the same button again to go back. You need these from unit 3 on, where one page must work on every screen.
-- When your code prints something or has an error, a **Console** opens under the result. A red line is an error: read it, it usually names the problem.
+- When your code prints something or has an error, a **Console** opens under the result. A red line is an error: read it, it names the problem and the line.
+- The lessons about the JavaScript language (unit 4) have no page. The area under your code is then the console itself: **What your code prints**. A line with `console.log( )` in your code prints one line there.
+- A loop that never stops would freeze the page. The site stops such a loop after two seconds, and a red line names the loop. A loop that prints very much is cut off after 300 lines.
 - If you replace your code by mistake (with *Paste the answer*, for example), press **Undo** in the message at the bottom.
 
 ## Type faster

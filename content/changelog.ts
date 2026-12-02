@@ -19,6 +19,53 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: "1.8",
+    date: "2026-12-02T17:55:00-05:00",
+    title: "Unit 4: JavaScript, a console in the place of the result, and check boxes that repair themselves",
+    summary: "Unit 4 is written: 13 lessons, a quick check and the project Pallet calculator. Its lessons have no page: you see what your code prints. The check boxes under a twist can no longer stay on an old result.",
+    details: `
+### Unit 4: JavaScript, make it think
+
+- 13 lessons about the language itself: the console, variables, numbers, text, comparisons, \`if\` and \`else\`, functions, \`return\`, arrays, loops, objects, arrays of objects, and reading errors.
+- A quick check at the start, for when you know JavaScript already.
+- The unit project is a **Pallet calculator**: you give it the cases of a delivery and how a pallet is built, and it prints the full pallets, the loose cases and the total weight.
+- The examples come from a warehouse: cases, pallets, aisles, orders. Weights are in pounds (lb).
+- Lesson 13 is the other way around. Your editor starts with a script that is broken on purpose, and you fix it with the console as your guide.
+
+### Lessons with only JavaScript: the console is the result
+
+- These lessons have one file, \`script.js\`, and no page. The area under your code is called **What your code prints**. It shows every line that your code prints with \`console.log\`, in order.
+- An error is a red line. It now names the file and the line: \`Uncaught ReferenceError: palets is not defined (script.js, line 14)\`. This also works in the lessons with a page.
+- The answer and the twist answer on the left show what they print, in the same way.
+- The boxes under a twist look at two things: what your script printed, and what your functions give back. They call your functions with other numbers than the ones in the lesson. A function that only works for one example does not get its box.
+- **Bigger console** gives the console the whole space.
+- **Download** in a project with only a script gives you a small page that runs the script. Open it, press \`F12\` and click Console.
+
+### A loop that never stops
+
+- A loop with a wrong condition runs forever. In a normal browser tab that freezes the page, and you lose what you typed.
+- Here such a loop is stopped after two seconds. A red line says: *This loop does not stop. Look at its condition: it never becomes false.* It names the line of the loop.
+- How it works: before your code runs, the site adds a small guard to the condition of every \`while\` loop and every \`for\` loop with three parts. Your code in the editor is not changed, and a downloaded file has no guard in it.
+- A loop that prints a lot is cut off too: the console shows 300 lines, and then one line that says the rest is not shown.
+
+### Values print as themselves
+
+- \`console.log(0 / 0)\` now prints \`NaN\`. Before, it printed \`null\`, which was wrong. The same for \`Infinity\`, and for \`undefined\` inside an array or an object.
+
+### Check boxes that stayed empty
+
+- The report: in unit 3, lesson 3, the twist was in the editor and the result showed it, but three of the four boxes stayed empty.
+- What the picture shows: the boxes held the results of an **older version** of the page, from before the twist was typed. The code was right.
+- What is known and what is not: in tests, normal typing and pasting never produced this, at any zoom level. The exact trigger on that day is **not found**. What was found is why an old result could stay: the site asked the result page for its check results exactly once after every change. If that one question or its answer got lost, or the page never finished loading, the boxes kept the old result until the next change.
+- This was tested on purpose. With the messages lost for one moment, version 1.7.1 keeps the old boxes until the code is changed again. This version repairs itself within two seconds.
+- What changed:
+  - Every version of your page has a number. An answer from an older version is thrown away, so old results can never be put into the boxes.
+  - The page is asked at three moments that do not depend on each other: when it says it is ready, when its frame has loaded, and every two seconds while you look at the lesson.
+  - The page also reports by itself after something changed in it: a click, typing in a form field, a new line in the console. Unit 5 needs this, where a button changes the page without a reload.
+- If a box and your page ever disagree for longer than a few seconds, that is a different bug. Reloading the lesson with \`F5\` helps for the moment. Your code is saved.
+`,
+  },
+  {
     version: "1.7.1",
     date: "2026-11-23T12:45:00-05:00",
     title: "A tag inside a new tag with Tab, Undo for short forms, and two drawings repaired",

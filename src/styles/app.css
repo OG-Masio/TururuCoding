@@ -1273,6 +1273,7 @@ span.codebox__file {
   overflow: auto;
   border-top: 1.5px solid var(--code-line);
   background: var(--code-bg);
+  color: var(--code-fg);
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 1.5;
@@ -2805,4 +2806,56 @@ kbd {
     background: none;
     font-size: 11px;
   }
+}
+
+/* ──────────────────────────────────────── lessons with only JavaScript (version 1.8) */
+
+/* The page that runs the code, out of sight. It must stay a real, laid-out frame, or its code would not run the same. */
+.runner {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 400px;
+  height: 300px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.runner iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* The console as the main thing: it fills the place of the result. */
+.bench__result--console {
+  position: relative;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.console--main {
+  max-height: none;
+  height: 100%;
+  border-top: 0;
+  font-size: 15px;
+}
+
+.console__none {
+  padding: 6px 12px;
+  color: var(--code-dim);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+/* On the lesson text: what the answer prints. */
+.frame--console {
+  position: relative;
+  overflow: hidden;
+}
+
+.frame--console .console--main {
+  height: auto;
+  max-height: 320px;
+  padding-bottom: 4px;
 }

@@ -26,7 +26,7 @@ describe("preview page", () => {
       options,
     );
     expect(html).toContain('<style data-file="style.css">\np { color: red; }</style>');
-    expect(html).toContain('<script data-file="script.js">\nconsole.log("<\\/script>");</script>');
+    expect(html).toMatch(/<script data-file="script\.js" data-code="[^"]*">\nconsole\.log\("<\\\/script>"\);<\/script>/);
     expect(html).not.toContain('href="style.css"');
   });
 
@@ -45,7 +45,7 @@ describe("preview page", () => {
 
   it("makes a page for lessons that have only CSS or JavaScript", () => {
     const html = buildPreview({ "script.js": "console.log(1)" }, options);
-    expect(html).toContain('<script data-file="script.js">\nconsole.log(1)</script>');
+    expect(html).toContain('<script data-file="script.js" data-code="console.log(1)">\nconsole.log(1)</script>');
   });
 
   it("shows another file when asked", () => {

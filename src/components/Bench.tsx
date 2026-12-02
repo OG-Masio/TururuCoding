@@ -3,7 +3,9 @@ import { canFormat } from "../lib/format";
 import type { Check, Files } from "../lib/lesson";
 import { CodeEditor, type EditorApi } from "./CodeEditor";
 import { KeysHelp } from "./KeysHelp";
+import { ConsoleView } from "./ConsoleView";
 import { Preview, type ConsoleEntry } from "./Preview";
+import { hasNoPage } from "../lib/preview";
 import { Screen, ScreenSwitch } from "./Screen";
 
 type View = "split" | "code" | "result";
@@ -27,6 +29,8 @@ export function Bench({ label, files, fileOrder, onChange, checks, onChecks, act
   const [log, setLog] = useState<ConsoleEntry[]>([]);
   const current = fileOrder.includes(active) ? active : fileOrder[0];
   const empty = Object.values(files).every((text) => text.trim() === "");
+  // Only JavaScript files: there is no page to show, so the console is the result.
+  const scriptOnly = hasNoPage(files);
   const editor = useRef<EditorApi | null>(null);
   const [formatted, setFormatted] = useState("");
   // The width the result is shown at: a phone, a tablet, a desktop, or (null) as wide as its place on the page.
@@ -75,43 +79,39 @@ export function Bench({ label, files, fileOrder, onChange, checks, onChecks, act
       </div>
 
       <div className="bench__bar bench__bar--result">
-        <span className="bench__label">Result</span>
-        <ScreenSwitch value={screen} onChange={setScreen} onBlue />
+        <span className="bench__label">{scriptOnly ? "What your code prints" : "Result"}</span>
+        {scriptOnly ? null : <ScreenSwitch value={screen} onChange={setScreen} onBlue />}
         <span className="bench__said bench__said--screen" role="status">
-          {screen ? `${screen} px wide${scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : ""}` : ""}
+          {!scriptOnly && screen ? `${screen} px wide${scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : ""}` : ""}
         </span>
         <div className="bench__actions">
           <button type="button" className="btn btn--small btn--onblue" aria-pressed={view === "code"} onClick={() => setView(view === "code" ? "split" : "code")}>
             Bigger code
           </button>
           <button type="button" className="btn btn--small btn--onblue" aria-pressed={view === "result"} onClick={() => setView(view === "result" ? "split" : "result")}>
-            Bigger result
+            {scriptOnly ? "Bigger console" : "Bigger result"}
           </button>
         </div>
       </div>
 
-      <div className="bench__result">
-        <Screen width={screen} onScale={setScale}>
-          <Preview files={files} title="Result of your code" checks={checks} onChecks={onChecks} onConsole={setLog} />
-        </Screen>
-        {empty ? <div className="bench__empty">Your page shows up here as soon as you type.</div> : null}
-      </div>
-
-      {log.length > 0 ? (
-        <div className="console" role="log" aria-label="Console output">
-          <div className="console__head">
-            <span>Console</span>
-            <span>{log.some((l) => l.level === "error") ? "There is an error. Read the red line." : `${log.length} ${log.length === 1 ? "line" : "lines"}`}</span>
+      {scriptOnly ? (
+        // A lesson with only JavaScript has no page to look at. The code still runs in a page, out of sight, and the console takes its place.
+        <div className="bench__result bench__result--console">
+          <div className="runner" aria-hidden="true">
+            <Preview files={files} title="Your code runs here" checks={checks} onChecks={onChecks} onConsole={setLog} />
           </div>
-          {log.map((entry, i) => (
-            <div key={i} className="console__line" data-level={entry.level}>
-              {entry.text}
-            </div>
-          ))}
+          <ConsoleView log={log} main />
         </div>
       ) : (
-        <div />
+        <div className="bench__result">
+          <Screen width={screen} onScale={setScale}>
+            <Preview files={files} title="Result of your code" checks={checks} onChecks={onChecks} onConsole={setLog} />
+          </Screen>
+          {empty ? <div className="bench__empty">Your page shows up here as soon as you type.</div> : null}
+        </div>
       )}
+
+      {!scriptOnly && log.length > 0 ? <ConsoleView log={log} /> : <div />}
     </div>
   );
 }

@@ -7,6 +7,9 @@
  *   - with the answer pasted in, the twist checks do NOT all pass (the twist must ask for something new)
  *   - with the twist answer, ALL checks pass
  *
+ * A lesson whose starter is broken on purpose has "starter: broken" in its front matter.
+ * Errors of that starter are expected. Errors after it are still problems.
+ *
  * It also checks the unit's quick check and project against their own answers.
  *
  *   npm run build && npm run check:lessons
@@ -14,7 +17,7 @@
  * Needs Chrome. Set CHROME_PATH if it is not found.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
@@ -131,6 +134,12 @@ const main = async () => {
 
       const starter = await settledChecks(page);
       if (total && starter.every(Boolean)) fail(id, "all checks already pass with the starter code");
+
+      // A lesson about bugs starts with a script that is broken on purpose. It says so with "starter: broken".
+      if (/^starter:\s*broken\s*$/m.test(readFileSync(join(unitsDir, unit, file), "utf8").split("\n---")[0])) {
+        if (!errors.length) fail(id, "the lesson says its starter is broken, but the starter gives no error");
+        errors.length = 0;
+      }
 
       await page.click("text=Paste the answer for me");
       const answer = await settledChecks(page);

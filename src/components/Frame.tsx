@@ -1,7 +1,9 @@
 import { useState } from "react";
 import type { Files } from "../lib/lesson";
+import { hasNoPage } from "../lib/preview";
 import { dependsOnWidth } from "../lib/screens";
-import { Preview } from "./Preview";
+import { ConsoleView } from "./ConsoleView";
+import { Preview, type ConsoleEntry } from "./Preview";
 import { Screen, ScreenSwitch } from "./Screen";
 
 interface Props {
@@ -16,6 +18,20 @@ export function Frame({ files, label, max = 440 }: Props) {
   const [height, setHeight] = useState(160);
   const [screen, setScreen] = useState<number | null>(null);
   const [scale, setScale] = useState(1);
+  const [log, setLog] = useState<ConsoleEntry[]>([]);
+
+  // Only JavaScript: the result is what the code prints.
+  if (hasNoPage(files)) {
+    return (
+      <div className="frame frame--console">
+        <div className="runner" aria-hidden="true">
+          <Preview files={files} title={label} delay={0} onConsole={setLog} />
+        </div>
+        <ConsoleView log={log} main />
+      </div>
+    );
+  }
+
   return (
     <div className="frame">
       <div className="frame__bar">

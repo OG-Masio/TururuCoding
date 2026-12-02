@@ -140,6 +140,8 @@ export const tracks: TrackSpec[] = [
       },
       {
         id: "js",
+        folder: "js",
+        ready: true,
         title: "JavaScript: make it think",
         summary: "The language itself: values, decisions, functions, lists and objects.",
         outcomes: [
@@ -167,7 +169,7 @@ export const tracks: TrackSpec[] = [
         ],
         project: {
           title: "Pallet calculator",
-          summary: "Type cases, cases per layer and layers per pallet. Get full pallets, loose cases and total weight.",
+          summary: "Give it the cases of a delivery and how a pallet is built. It prints the full pallets, the loose cases and the total weight.",
         },
       },
       {
