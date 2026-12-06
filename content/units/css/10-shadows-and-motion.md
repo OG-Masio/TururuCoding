@@ -197,9 +197,9 @@ Keep it short and small. `0.2s` feels quick. `1s` feels slow. Some people get si
 
 ## Checks
 
-- The card has a soft shadow and lifts on hover :: getComputedStyle(document.querySelector('.card')).boxShadow !== 'none' && [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.card:hover' && r.style.transform.includes('translateY'))
+- The card has a soft shadow and lifts on hover :: getComputedStyle(document.querySelector('.card')).boxShadow !== 'none' && ownRules().some((r) => r.selectorText === '.card:hover' && r.style.transform.includes('translateY'))
 - The button changes color smoothly, in 0.2s :: (() => { const c = getComputedStyle(document.querySelector('.button')); return c.transitionProperty.includes('background-color') && c.transitionDuration.split(',')[0].trim() === '0.2s'; })()
-- There are keyframes named fade-in that start invisible :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.type === 7 && r.name === 'fade-in' && [...r.cssRules].some((k) => (k.keyText === '0%' || k.keyText === 'from') && k.style.opacity === '0'))
+- There are keyframes named fade-in that start invisible :: ownRules().some((r) => r.type === 7 && r.name === 'fade-in' && [...r.cssRules].some((k) => (k.keyText === '0%' || k.keyText === 'from') && k.style.opacity === '0'))
 - The h1 plays fade-in once, for 1s :: (() => { const c = getComputedStyle(document.querySelector('h1')); return c.animationName === 'fade-in' && c.animationDuration === '1s' && c.animationIterationCount === '1'; })()
 
 ## Twist answer

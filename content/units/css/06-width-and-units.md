@@ -117,8 +117,8 @@ There is `height` too, and it works the same way. You need it less often: a box 
 
 - Every box counts padding and border as part of its width :: getComputedStyle(document.querySelector('.card')).boxSizing === 'border-box'
 - The column is at most 480px wide :: getComputedStyle(document.querySelector('main')).maxWidth === '480px'
-- The column is still centered with auto margins :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === 'main' && r.style.marginLeft === 'auto' && r.style.marginRight === 'auto')
-- The avatar is 8rem wide, which is 128 pixels :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.avatar' && r.style.width === '8rem') && getComputedStyle(document.querySelector('.avatar')).width === '128px'
+- The column is still centered with auto margins :: ownRules().some((r) => r.selectorText === 'main' && r.style.marginLeft === 'auto' && r.style.marginRight === 'auto')
+- The avatar is 8rem wide, which is 128 pixels :: ownRules().some((r) => r.selectorText === '.avatar' && r.style.width === '8rem') && getComputedStyle(document.querySelector('.avatar')).width === '128px'
 
 ## Twist answer
 

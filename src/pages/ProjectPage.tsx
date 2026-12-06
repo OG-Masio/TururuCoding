@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Bench } from "../components/Bench";
+import { ChecksHelp } from "../components/ChecksHelp";
 import { CodeBox } from "../components/CodeBox";
 import { Frame } from "../components/Frame";
 import { Markdown } from "../components/Markdown";
@@ -67,6 +68,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
   const [files, setFilesState] = useState<Files>(() => ({ ...project.starter, ...(savedCode(id) ?? {}) }));
   const [touched, setTouched] = useState(false);
   const [results, setResults] = useState<boolean[]>([]);
+  const [silent, setSilent] = useState(false);
   const [view, setView] = useState<"read" | "code">("read");
   const [url, setUrl] = useState(record.url ?? "");
   const [notice, setNotice] = useState<NoticeData | null>(null);
@@ -208,6 +210,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
             <p className="checks__note">
               {passedCount} of {project.checks.length} checks pass. They look at the code in your editor.
             </p>
+            <ChecksHelp silent={silent} checks={project.checks} results={results} files={files} fileOrder={project.fileOrder} />
           </section>
         ) : null}
 
@@ -293,7 +296,7 @@ function ProjectView({ unit, project }: { unit: Unit; project: Project }) {
 
       {computer ? null : (
         <aside className="lesson__bench" aria-label="Your code and its result">
-          <Bench label="Your code" files={files} fileOrder={project.fileOrder} onChange={setFiles} checks={project.checks} onChecks={setResults} placeholder={scriptOnly ? "Write your script here…" : "Build your page here…"} />
+          <Bench label="Your code" files={files} fileOrder={project.fileOrder} onChange={setFiles} checks={project.checks} onChecks={setResults} onSilent={setSilent} open={project.open} storageKey={`project:${unit.id}`} placeholder={scriptOnly ? "Write your script here…" : "Build your page here…"} />
         </aside>
       )}
       <Tutor what="project" pageId={`project:${unit.id}`} title={`Project of unit ${unit.number}: ${project.title}`} context={tutorContext} files={computer ? {} : files} fileOrder={computer ? [] : project.fileOrder} />

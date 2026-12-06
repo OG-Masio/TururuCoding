@@ -15,7 +15,11 @@ No answer is ever hidden. If you would like one click between you and the twist 
 
 Under most twists there is a short list with boxes. The boxes fill in by themselves when your code does what the twist asks. They are there so you know you got it right. They never block you: you can mark a lesson done at any time.
 
-The boxes follow your editor. A moment after you stop typing, your code runs again and the boxes are filled in again. While you look at a lesson, they are also checked every two seconds. In the JavaScript lessons the boxes look at what your code prints, and they call your functions with other numbers than the ones in the lesson.
+The boxes follow your editor. A moment after you stop typing, your code runs again and the boxes are filled in again. In the JavaScript lessons the boxes look at what your code prints, and they call your functions with other numbers than the ones in the lesson.
+
+The boxes test a copy of your page that you do not see. From unit 5 on they press the buttons and type in the fields of that copy. Your own page is not touched by it.
+
+Does a box stay empty while you are sure that your code is right? Press **A box looks wrong? Copy a report** under the boxes. It copies a text with your code, what the boxes show and what the page answers. Paste that text where you report the problem. It holds nothing else: no name, no device link, no progress.
 
 ## Skip what you already know
 
@@ -23,12 +27,14 @@ Every unit starts with a quick check: one task that uses everything the unit tea
 
 ## Your editor
 
-- The colored area is your code. The white area under it is the result. It updates while you type.
+- The colored area is your code. The white area under it is the result. It updates while you type, and it stays at the place you scrolled to.
+- **Reload** loads the result again without a change in your code, like the F5 key does for a real page.
 - **Bigger code** and **Bigger result** give one of them the whole space.
 - **Phone**, **Tablet** and **Desktop** show the result at the width of such a screen: 375, 768 or 1200 pixels. A page that is wider than its place is shown smaller, so you always see the whole width. Press the same button again to go back. You need these from unit 3 on, where one page must work on every screen.
 - When your code prints something or has an error, a **Console** opens under the result. A red line is an error: read it, it names the problem and the line.
 - The lessons about the JavaScript language (unit 4) have no page. The area under your code is then the console itself: **What your code prints**. A line with `console.log( )` in your code prints one line there.
 - A loop that never stops would freeze the page. The site stops such a loop after two seconds, and a red line names the loop. A loop that prints very much is cut off after 300 lines.
+- From unit 5 on your pages can save data with `localStorage`. Every lesson and project has its own small store for that, on this device only.
 - If you replace your code by mistake (with *Paste the answer*, for example), press **Undo** in the message at the bottom.
 
 ## Type faster

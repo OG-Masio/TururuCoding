@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Bench } from "../components/Bench";
+import { ChecksHelp } from "../components/ChecksHelp";
 import { CodeBox } from "../components/CodeBox";
 import { Frame } from "../components/Frame";
 import { Markdown } from "../components/Markdown";
@@ -81,6 +82,7 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
   const [files, setFilesState] = useState<Files>(() => ({ ...lesson.starter, ...(savedCode(info.id) ?? {}) }));
   const [touched, setTouched] = useState(false);
   const [checkResults, setCheckResults] = useState<boolean[]>([]);
+  const [silent, setSilent] = useState(false);
   const [view, setView] = useState<"read" | "code">("read");
   const [notice, setNotice] = useState<NoticeData | null>(null);
   const closeNotice = useCallback(() => setNotice(null), []);
@@ -253,6 +255,7 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
                 ))}
               </ul>
               <p className="checks__note">{passed ? "All checks pass. Your twist works." : "The boxes fill in by themselves while you type in your editor."}</p>
+              <ChecksHelp silent={silent} checks={lesson.checks} results={checkResults} files={files} fileOrder={lesson.fileOrder} />
             </>
           ) : null}
 
@@ -300,6 +303,8 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
           onChange={setFiles}
           checks={lesson.checks}
           onChecks={setCheckResults}
+          onSilent={setSilent} open={lesson.open}
+          storageKey={`lesson:${info.id}`}
           placeholder="Type the answer here…"
         />
       </aside>

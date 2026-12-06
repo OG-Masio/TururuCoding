@@ -4,6 +4,7 @@
  * which copy is newer when they sync.
  */
 import { useSyncExternalStore } from "react";
+import { clearBoxes } from "./box";
 
 export interface Rec {
   /** The value. */
@@ -205,6 +206,7 @@ export const store = {
     cache.clear();
     dirty.clear();
     saveDirty();
+    clearBoxes();
     emit();
   },
 

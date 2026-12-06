@@ -118,7 +118,7 @@ Delete the `object-fit` line for a moment and look at the bird. Then put it back
 
 ## Checks
 
-- A column is at least 220 pixels wide, and there are as many as fit :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.gallery' && /auto-fit/.test(r.style.gridTemplateColumns) && /minmax\(220px,\s*1fr\)/.test(r.style.gridTemplateColumns))
+- A column is at least 220 pixels wide, and there are as many as fit :: ownRules().some((r) => r.selectorText === '.gallery' && /auto-fit/.test(r.style.gridTemplateColumns) && /minmax\(220px,\s*1fr\)/.test(r.style.gridTemplateColumns))
 - The pictures are square :: (() => { const i = document.querySelector('.gallery img'); return getComputedStyle(i).aspectRatio === '1 / 1' && i.offsetWidth > 0 && Math.abs(i.offsetWidth - i.offsetHeight) < 2; })()
 - The pictures still fill their box without being squeezed :: getComputedStyle(document.querySelector('.gallery img')).objectFit === 'cover'
 - A tight wall: 4 pixels between the pictures, and square corners :: (() => { const g = getComputedStyle(document.querySelector('.gallery')); return g.columnGap === '4px' && g.rowGap === '4px' && getComputedStyle(document.querySelector('.gallery img')).borderTopLeftRadius === '0px'; })()

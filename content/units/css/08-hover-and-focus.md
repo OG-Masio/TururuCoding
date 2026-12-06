@@ -165,10 +165,10 @@ Never remove a focus outline without giving a better one. A page without visible
 
 ## Checks
 
-- Links have no underline until the mouse is over them :: getComputedStyle(document.querySelector('a')).textDecorationLine === 'none' && [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === 'a:hover' && r.style.textDecoration.includes('underline'))
-- The button gets darker on hover :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.button:hover' && r.style.backgroundColor !== '')
-- The card gets a blue border on hover :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.card:hover' && r.style.borderTopColor === 'rgb(29, 78, 216)')
-- Links show an outline when they have the keyboard focus :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === 'a:focus-visible' && r.style.outlineStyle === 'solid' && r.style.outlineWidth === '3px')
+- Links have no underline until the mouse is over them :: getComputedStyle(document.querySelector('a')).textDecorationLine === 'none' && ownRules().some((r) => r.selectorText === 'a:hover' && r.style.textDecoration.includes('underline'))
+- The button gets darker on hover :: ownRules().some((r) => r.selectorText === '.button:hover' && r.style.backgroundColor !== '')
+- The card gets a blue border on hover :: ownRules().some((r) => r.selectorText === '.card:hover' && r.style.borderTopColor === 'rgb(29, 78, 216)')
+- Links show an outline when they have the keyboard focus :: ownRules().some((r) => r.selectorText === 'a:focus-visible' && r.style.outlineStyle === 'solid' && r.style.outlineWidth === '3px')
 
 ## Twist answer
 

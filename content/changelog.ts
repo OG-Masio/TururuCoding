@@ -19,6 +19,57 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: "1.9",
+    date: "2026-12-06T16:05:00-05:00",
+    title: "Unit 5: JavaScript in the page. A result that stays where you scrolled. Boxes that measure right.",
+    summary: "Unit 5 is written: 10 lessons, a quick check and a to-do list that remembers. The result no longer jumps to the top or blinks while you type. One real cause of empty check boxes is found and fixed, and a new button makes a report for the cases that are left.",
+    details: `
+### Unit 5: JavaScript in the page
+
+- 10 lessons: find an element and change it, clicks, reading a field, classes and styles, making and removing elements, drawing a list from an array, forms, keys, saving data, and timers.
+- A quick check at the start, and the project: a **to-do list that remembers**. You add tasks, tick them off and delete them, and they are still there after you close the tab.
+- In these lessons the editor opens on \`script.js\`, because that is the file you type in. The HTML and the CSS are ready.
+- The boxes of this unit **press your buttons and type in your fields** to test them. They do that in a copy of your page that you do not see. Your own page is not touched: your count does not move, and your list stays as you left it.
+- \`localStorage\` now works in the result. Every lesson and project has its own small store on this device. It is not sent to your other devices.
+- **Reload**, in the bar above the result, loads the result again without a change in the code. It is the F5 key for your page. Use it to see what stays after a reload.
+- When a form is sent and your code did not stop it, a yellow note in the result says what the browser would have sent.
+
+### The result while you type
+
+- **It stays where you scrolled to.** Before, every change loaded the result again from the top. To see a change at the bottom of a page, you had to stop typing and scroll down, every time. Now a new version opens at the place you were looking at.
+- **It does not blink.** The new version loads behind the one you see, and takes its place when it is ready.
+- A half-typed moment can make the page short. The result goes back to your place as soon as the page is long enough again.
+- **The Back button of the browser works again in a lesson.** Before, every reload of the result added a step to the browser's history, up to 50. After some typing, Back seemed to do nothing. This was found while looking for the cause below. Typing now adds nothing to the history.
+- A page in the result can no longer take the keyboard away from the editor. Its code may move the cursor into one of its own fields only after you clicked or typed in the result yourself.
+
+### Check boxes that stayed empty
+
+The report: in version 1.8 the boxes still stay empty at times.
+
+**What was found, and is fixed.** A box that measures something, such as "24 pixels from the edge", got no tick while the result was not on the screen. A browser does not lay out a frame that it does not show, so every size in such a frame is 0. This happened in two cases:
+
+- in a narrow window, where the lesson text and the editor take turns, while you read the lesson text
+- with **Bigger code**, which hides the result
+
+Version 1.8 made this worse than before. It asked for the results again every two seconds, so a box that was ticked lost its tick a moment after the result was hidden. This was confirmed on the published 1.8 site: with correct code, the last box of lesson 3 in unit 3 stayed empty in a narrow window, six times out of six. In version 1.9 the same test gives four ticks.
+
+Two things changed. The checks run in their own copy of the page, and that copy is always laid out, also while the result is hidden. And a page only answers when it has a real layout. A frame that was made a moment ago has none yet: this was measured too.
+
+**What was not found.** The first report, of December 2, showed a wide window with the result on the screen, and three empty boxes, of which two measure nothing. With the result on the screen, version 1.8 answers right in every test that was run, also on the computer where the problem was reported. So the cause above may not be the cause of that report. It is still open.
+
+**For what is left:**
+
+- Under the boxes there is a new line: **A box looks wrong? Copy a report.** It copies a text with the version of the site, the browser, your code, what the boxes show, what the page answers when it is asked at that moment, the error of every check that fails, and a test of the browser with a small known page. Nothing else is in it. Paste it where you report the problem. With it, the next empty box can be explained and not guessed.
+- When the result page does not answer at all, the lesson now says so under the boxes. Before, it showed old boxes as if they were new.
+- The boxes no longer look at style sheets that do not come from your editor. A browser extension can add its own style sheet to a page, and a check that reads all style sheets would then fail for a reason that has nothing to do with your code.
+
+### Smaller changes
+
+- **Format** keeps the space in \`function () {\`, the way VS Code writes it.
+- Every version of the result gets a new frame. An old version can no longer answer for a new one.
+`,
+  },
+  {
     version: "1.8",
     date: "2026-12-02T17:55:00-05:00",
     title: "Unit 4: JavaScript, a console in the place of the result, and check boxes that repair themselves",

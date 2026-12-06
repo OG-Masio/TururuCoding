@@ -186,7 +186,7 @@ Tick the box and look at the card: it stays bright white, and the light text on 
 
 - The page has a checkbox with the id "dark" :: !!document.querySelector('input[type="checkbox"]#dark')
 - Ticking the box makes the page dark :: (() => { const box = document.querySelector('#dark'); if (!box) return false; const read = () => getComputedStyle(document.body).getPropertyValue('--paper').trim().toLowerCase(); const was = box.checked; box.checked = false; const light = read(); box.checked = true; const dark = read(); box.checked = was; return light === '#f5f7fa' && dark === '#111827'; })()
-- The card uses the variable --card :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.card' && r.style.getPropertyValue('background-color').includes('var(--card)'))
+- The card uses the variable --card :: ownRules().some((r) => r.selectorText === '.card' && r.style.getPropertyValue('background-color').includes('var(--card)'))
 - --card is white in the light theme and #1f2937 in the dark theme :: (() => { const box = document.querySelector('#dark'); const card = document.querySelector('.card'); if (!box || !card) return false; const read = () => getComputedStyle(card).getPropertyValue('--card').trim().toLowerCase(); const was = box.checked; box.checked = false; const light = read(); box.checked = true; const dark = read(); box.checked = was; return (light === '#ffffff' || light === '#fff') && dark === '#1f2937'; })()
 
 ## Twist answer

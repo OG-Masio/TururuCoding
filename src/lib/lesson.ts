@@ -164,6 +164,8 @@ export interface Lesson {
   runIt: string;
   /** Lessons that run on your computer: things you check with your own eyes. */
   selfChecks: string[];
+  /** The file the editor shows first ("open: script.js" at the top of the lesson). Without it: the first file. */
+  open?: string;
 }
 
 /** "- text" lines of a section, as a list. */
@@ -197,6 +199,7 @@ export function toLesson(doc: ParsedDoc): Lesson {
     whatChanged: section(doc, "what changed")?.prose ?? "",
     runIt: section(doc, "run it")?.prose ?? "",
     selfChecks: listItems(section(doc, "check yourself")?.prose),
+    open: doc.meta.open || undefined,
   };
 }
 
@@ -211,6 +214,8 @@ export interface QuickCheck {
   answer: Files;
   fileOrder: string[];
   explanation: string;
+  /** The file the editor shows first. */
+  open?: string;
 }
 
 export function toQuickCheck(doc: ParsedDoc): QuickCheck {
@@ -228,6 +233,7 @@ export function toQuickCheck(doc: ParsedDoc): QuickCheck {
     answer: answer.files,
     fileOrder: answer.fileOrder,
     explanation: section(doc, "explanation")?.prose ?? "",
+    open: doc.meta.open || undefined,
   };
 }
 
@@ -251,6 +257,8 @@ export interface Project {
   makeItYours: string;
   /** Optional: how to keep it as a real file on your computer. */
   onYourComputer: string;
+  /** The file the editor shows first. */
+  open?: string;
 }
 
 /** Splits "### Step title" blocks inside the Steps section. */
@@ -286,6 +294,7 @@ export function toProject(doc: ParsedDoc): Project {
     checks: parseChecks(section(doc, "checks")?.prose),
     makeItYours: section(doc, "make it yours")?.prose ?? "",
     onYourComputer: section(doc, "on your computer")?.prose ?? "",
+    open: doc.meta.open || undefined,
   };
 }
 

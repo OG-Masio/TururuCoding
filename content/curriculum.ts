@@ -174,6 +174,8 @@ export const tracks: TrackSpec[] = [
       },
       {
         id: "dom",
+        folder: "dom",
+        ready: true,
         title: "JavaScript in the page: buttons that do things",
         summary: "Connect JavaScript to HTML: clicks, inputs, lists that update, and data that stays after a refresh.",
         outcomes: [

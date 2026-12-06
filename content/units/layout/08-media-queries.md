@@ -148,10 +148,10 @@ One line in the HTML is new too:
 
 ## Checks
 
-- Outside the queries, the page still has two columns :: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.page' && r.style.gridTemplateColumns === '2fr 1fr')
-- At 800 pixels or less, the page has one column :: (() => { const m = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r.media && r.cssRules); return m.some((q) => /max-width:\s*800px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === '.page' && r.style.gridTemplateColumns === '1fr')); })()
-- Small screens do not show the line about holidays :: (() => { const m = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r.media && r.cssRules); return m.some((q) => /max-width:\s*800px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === '.extra' && r.style.display === 'none')); })()
-- From 1000 pixels and up, the text is bigger :: (() => { const m = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r.media && r.cssRules); return m.some((q) => /min-width:\s*1000px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === 'body' && r.style.fontSize === '1.125rem')); })()
+- Outside the queries, the page still has two columns :: ownRules().some((r) => r.selectorText === '.page' && r.style.gridTemplateColumns === '2fr 1fr')
+- At 800 pixels or less, the page has one column :: (() => { const m = ownRules().filter((r) => r.media && r.cssRules); return m.some((q) => /max-width:\s*800px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === '.page' && r.style.gridTemplateColumns === '1fr')); })()
+- Small screens do not show the line about holidays :: (() => { const m = ownRules().filter((r) => r.media && r.cssRules); return m.some((q) => /max-width:\s*800px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === '.extra' && r.style.display === 'none')); })()
+- From 1000 pixels and up, the text is bigger :: (() => { const m = ownRules().filter((r) => r.media && r.cssRules); return m.some((q) => /min-width:\s*1000px/.test(q.conditionText) && [...q.cssRules].some((r) => r.selectorText === 'body' && r.style.fontSize === '1.125rem')); })()
 
 ## Twist answer
 

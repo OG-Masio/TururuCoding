@@ -181,7 +181,7 @@ The real name of this is *custom properties*. Everyone says "CSS variables".
 - The accent is #b45309 :: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase() === '#b45309'
 - Heading, link and button all follow the accent :: getComputedStyle(document.querySelector('h1')).color === 'rgb(180, 83, 9)' && getComputedStyle(document.querySelector('a')).color === 'rgb(180, 83, 9)' && getComputedStyle(document.querySelector('.button')).backgroundColor === 'rgb(180, 83, 9)'
 - There is a variable --radius of 12px :: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim() === '12px'
-- The card and the button use var(--radius) :: ['.card', '.button'].every((sel) => [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === sel && r.style.getPropertyValue('border-radius').includes('var(--radius)'))) && getComputedStyle(document.querySelector('.card')).borderTopLeftRadius === '12px'
+- The card and the button use var(--radius) :: ['.card', '.button'].every((sel) => ownRules().some((r) => r.selectorText === sel && r.style.getPropertyValue('border-radius').includes('var(--radius)'))) && getComputedStyle(document.querySelector('.card')).borderTopLeftRadius === '12px'
 
 ## Twist answer
 

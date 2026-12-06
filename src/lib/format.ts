@@ -11,7 +11,8 @@ const shared = { indent_size: 2, indent_char: " ", preserve_newlines: true, max_
 
 const cssOptions = { ...shared, newline_between_rules: true, selector_separator_newline: true, space_around_combinator: true };
 
-const jsOptions = { ...shared, brace_style: "collapse,preserve-inline" as const, space_before_conditional: true, keep_array_indentation: false };
+// "function () {" with a space, the way Prettier and VS Code write a function without a name.
+const jsOptions = { ...shared, brace_style: "collapse,preserve-inline" as const, space_before_conditional: true, keep_array_indentation: false, space_after_anon_function: true };
 
 const htmlOptions = {
   ...shared,

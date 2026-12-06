@@ -208,7 +208,7 @@ Now the tags.
 ## Checks
 
 - The menu has four links, and the last one is Blog :: (() => { const a = [...document.querySelectorAll('.links a')]; return a.length === 4 && a[3].textContent.trim() === 'Blog' && a[3].getAttribute('href') === '#blog' && document.querySelectorAll('.links > li').length === 4; })()
-- The links stand in a row at the right side of the bar :: (() => { const l = document.querySelector('.links'); return getComputedStyle(l).display === 'flex' && getComputedStyle(l).listStyleType === 'none' && [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.selectorText === '.links' && r.style.marginLeft === 'auto'); })()
+- The links stand in a row at the right side of the bar :: (() => { const l = document.querySelector('.links'); return getComputedStyle(l).display === 'flex' && getComputedStyle(l).listStyleType === 'none' && ownRules().some((r) => r.selectorText === '.links' && r.style.marginLeft === 'auto'); })()
 - The tags wrap and are centered :: (() => { const t = getComputedStyle(document.querySelector('.tags')); return t.display === 'flex' && t.flexWrap === 'wrap' && t.justifyContent === 'center'; })()
 - There are 12 pixels between the tags, in both directions :: (() => { const t = getComputedStyle(document.querySelector('.tags')); return t.columnGap === '12px' && t.rowGap === '12px'; })()
 

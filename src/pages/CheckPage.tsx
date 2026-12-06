@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Bench } from "../components/Bench";
+import { ChecksHelp } from "../components/ChecksHelp";
 import { CodeBox } from "../components/CodeBox";
 import { Frame } from "../components/Frame";
 import { Markdown } from "../components/Markdown";
@@ -41,6 +42,7 @@ function CheckView({ unit, check }: { unit: Unit; check: QuickCheck }) {
   const [files, setFilesState] = useState<Files>(() => ({ ...check.starter, ...(savedCode(unit.checkId) ?? {}) }));
   const [touched, setTouched] = useState(false);
   const [results, setResults] = useState<boolean[]>([]);
+  const [silent, setSilent] = useState(false);
   const [view, setView] = useState<"read" | "code">("read");
   const [notice, setNotice] = useState<NoticeData | null>(null);
   const closeNotice = useCallback(() => setNotice(null), []);
@@ -120,6 +122,7 @@ function CheckView({ unit, check }: { unit: Unit; check: QuickCheck }) {
               <p className="checks__note">
                 {passedCount} of {check.checks.length} checks pass.
               </p>
+              <ChecksHelp silent={silent} checks={check.checks} results={results} files={files} fileOrder={check.fileOrder} />
             </>
           ) : null}
         </section>
@@ -175,7 +178,7 @@ function CheckView({ unit, check }: { unit: Unit; check: QuickCheck }) {
 
       {computer ? null : (
         <aside className="lesson__bench" aria-label="Your code and its result">
-          <Bench label="Your code" files={files} fileOrder={check.fileOrder} onChange={setFiles} checks={check.checks} onChecks={setResults} placeholder="Build it here…" />
+          <Bench label="Your code" files={files} fileOrder={check.fileOrder} onChange={setFiles} checks={check.checks} onChecks={setResults} onSilent={setSilent} open={check.open} storageKey={`check:${unit.id}`} placeholder="Build it here…" />
         </aside>
       )}
       <Tutor what="quick check" pageId={`check:${unit.id}`} title={`Quick check of unit ${unit.number}: ${unit.title}`} context={tutorContext} files={computer ? {} : files} fileOrder={computer ? [] : check.fileOrder} />
