@@ -79,16 +79,50 @@ const SELF_FILES: Files = {
   "index.html": '<!DOCTYPE html>\n<html>\n<head>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<div class="t"><b>a</b><b>b</b></div>\n</body>\n</html>\n',
   "style.css": ".t {\n  display: flex;\n  justify-content: flex-end;\n  align-items: flex-start;\n  gap: 20px;\n  padding: 24px;\n}\n",
 };
-const SELF_TESTS: [string, string, string][] = [
+/** The values of CSS properties that the checks of the course compare as words. A test keeps this list complete. */
+export const SURVEY: [string, string[]][] = [
+  ["display", ["block", "inline", "inline-block", "flex", "grid", "none"]],
+  ["position", ["static", "relative", "absolute", "fixed", "sticky"]],
+  ["flex-direction", ["row", "column"]],
+  ["flex-wrap", ["wrap", "nowrap"]],
+  ["justify-content", ["flex-start", "flex-end", "center", "space-between", "space-around", "space-evenly"]],
+  ["align-items", ["flex-start", "flex-end", "center", "stretch", "baseline"]],
+  ["align-content", ["flex-start", "flex-end", "center", "space-between"]],
+  ["align-self", ["flex-start", "flex-end", "center", "stretch"]],
+  ["justify-items", ["start", "end", "center", "stretch"]],
+  ["text-align", ["left", "right", "center"]],
+  ["text-decoration-line", ["underline", "line-through", "none"]],
+  ["text-transform", ["uppercase", "lowercase", "capitalize", "none"]],
+  ["font-style", ["italic", "normal"]],
+  ["border-top-style", ["solid", "dashed", "dotted", "none"]],
+  ["outline-style", ["solid", "dashed", "none"]],
+  ["border-collapse", ["collapse", "separate"]],
+  ["box-sizing", ["border-box", "content-box"]],
+  ["overflow-x", ["hidden", "auto", "scroll", "visible"]],
+  ["cursor", ["pointer", "default"]],
+  ["list-style-type", ["none", "disc", "decimal"]],
+  ["object-fit", ["cover", "contain"]],
+  ["visibility", ["hidden", "visible"]],
+  ["grid-auto-flow", ["row", "column", "dense"]],
+];
+
+/** One expression for the test page: which of the values above this browser writes with another word. */
+const OWN_WORDS = `(function () { var out = []; var p = document.createElement('div'); document.body.appendChild(p); ${JSON.stringify(SURVEY)}.forEach(function (x) { x[1].forEach(function (v) { p.style.cssText = ''; p.style.setProperty(x[0], v); if (!p.style.getPropertyValue(x[0])) { out.push(x[0] + ': ' + v + ' is not known here'); return; } var got = rawStyle(p, x[0]); if (got !== v) { out.push(x[0] + ': ' + v + ' reads as ' + got); } }); }); p.remove(); return out.join('; ') || 'none'; })()`;
+
+/** [name, expression, the answer that is right]. Without a right answer, the line is only there to be read. */
+const SELF_TESTS: [string, string, string | null][] = [
   ["display", "getComputedStyle(document.querySelector('.t')).display", "flex"],
-  ["justify-content", "getComputedStyle(document.querySelector('.t')).justifyContent", "flex-end"],
-  ["align-items", "getComputedStyle(document.querySelector('.t')).alignItems", "flex-start"],
+  ["a check for justify-content: flex-end passes", "getComputedStyle(document.querySelector('.t')).justifyContent === 'flex-end'", "true"],
+  ["a check for align-items: flex-start passes", "getComputedStyle(document.querySelector('.t')).alignItems === 'flex-start'", "true"],
+  ["a check for another value fails", "getComputedStyle(document.querySelector('.t')).justifyContent === 'center' || getComputedStyle(document.querySelector('.t')).alignItems === 'flex-end'", "false"],
   ["column-gap", "getComputedStyle(document.querySelector('.t')).columnGap", "20px"],
   ["padding-left", "getComputedStyle(document.querySelector('.t')).paddingLeft", "24px"],
   ["rules from the editor", "ownRules().length", "1"],
   ["all style sheets can be read", "(function () { try { return [].every.call(document.styleSheets, function (s) { return s.cssRules.length >= 0; }); } catch (e) { return 'no: ' + e.message; } })()", "true"],
   ["elements in the body", "document.body.children.length", "1"],
   ["new Function works", "new Function('return 1 + 1')()", "2"],
+  ["this browser's own word for flex-end", "rawStyle('.t', 'justify-content')", null],
+  ["values this browser writes with another word", OWN_WORDS, null],
 ];
 
 function selfTest(): Promise<string[]> {
@@ -116,7 +150,8 @@ function selfTest(): Promise<string[]> {
         lines.push(`it answered after ${Math.round(performance.now() - started)} ms${from}`);
         SELF_TESTS.forEach(([name, , want], i) => {
           const got = data.errors?.[i] ? `ERROR ${data.errors[i]}` : String(data.values?.[i]);
-          lines.push(`  ${got === want ? "ok   " : "WRONG"} ${name}: ${got}${got === want ? "" : ` (expected ${want})`}`);
+          if (want === null) lines.push(`  note  ${name}: ${got}`);
+          else lines.push(`  ${got === want ? "ok   " : "WRONG"} ${name}: ${got}${got === want ? "" : ` (expected ${want})`}`);
         });
         finish();
       }

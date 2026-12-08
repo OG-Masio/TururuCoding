@@ -14,6 +14,9 @@
  *
  *   npm run build && npm run check:lessons
  *
+ * With --like-chrome-158 the browser words computed values the way Chrome 158 does ("flow-end" for
+ * "flex-end", see like-chrome-158.js). Every lesson must work in both wordings.
+ *
  * Needs Chrome. Set CHROME_PATH if it is not found.
  */
 import { spawn } from "node:child_process";
@@ -27,6 +30,7 @@ const out = join(root, "qa-out");
 const PORT = 4180;
 const base = `http://localhost:${PORT}`;
 const shots = process.argv.includes("--shots");
+const like158 = process.argv.includes("--like-chrome-158");
 
 const chromePath =
   process.env.CHROME_PATH ??
@@ -87,8 +91,13 @@ const settledChecks = async (page) => {
 const main = async () => {
   await waitForServer();
   if (shots) mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch({ executablePath: chromePath, args: ["--no-sandbox"] });
+  // The second switch keeps the result frames in the same process, so that the script below runs in them before the page's own code.
+  const browser = await chromium.launch({ executablePath: chromePath, args: like158 ? ["--no-sandbox", "--disable-features=IsolateSandboxedIframes"] : ["--no-sandbox"] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  if (like158) {
+    await context.addInitScript(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "like-chrome-158.js"), "utf8"));
+    console.log("The browser words computed values like Chrome 158 (flow-end for flex-end).\n");
+  }
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));

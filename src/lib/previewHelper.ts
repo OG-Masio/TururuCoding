@@ -75,6 +75,59 @@ give("ownRules", function () {
   return out;
 });
 
+// Browsers do not all write a computed value with the same word. Chrome 158 reads a computed "flex-end" as
+// "flow-end": a new name for the same thing. A check that compares the text with 'flex-end' would then fail
+// on correct code. So while checks run, a computed keyword that is not one of the quoted texts of the checks
+// is compared in the browser's own words: if one of those texts, set as the value of the same property,
+// computes to exactly what the element has, the check gets that text. Only keywords: sizes and colors stay as they are.
+var realStyle = window.getComputedStyle, quoted = [], known = {}, WORDS = /^[a-z][a-z-]*( [a-z][a-z-]*)*$/;
+function dashed(p) { return p.replace(/[A-Z]/g, function (c) { return "-" + c.toLowerCase(); }); }
+function texts(list) {
+  var out = [];
+  list.forEach(function (t) {
+    String(t).replace(/'([^'\\]*)'|"([^"\\]*)"/g, function (m, a, b) {
+      var w = a !== undefined ? a : b;
+      if (w && WORDS.test(w) && out.indexOf(w) < 0) { out.push(w); }
+      return m;
+    });
+  });
+  return out;
+}
+function inWords(prop, got) {
+  if (typeof got !== "string" || quoted.indexOf(got) >= 0 || !WORDS.test(got)) { return got; }
+  var key = prop + " " + got;
+  if (Object.prototype.hasOwnProperty.call(known, key)) { return known[key] || got; }
+  var found = "", p = document.createElement("tc-words");
+  try {
+    document.documentElement.appendChild(p);
+    for (var i = 0; i < quoted.length && !found; i++) {
+      p.style.cssText = "";
+      p.style.setProperty(prop, quoted[i]);
+      if (p.style.getPropertyValue(prop) && realStyle.call(window, p).getPropertyValue(prop) === got) { found = quoted[i]; }
+    }
+  } catch (e) {}
+  p.remove();
+  known[key] = found;
+  return found || got;
+}
+window.getComputedStyle = function (el, pseudo) {
+  var cs = realStyle.call(window, el, pseudo);
+  if (!checking || typeof Proxy !== "function") { return cs; }
+  return new Proxy(cs, {
+    get: function (t, k) {
+      if (k === "getPropertyValue") { return function (name) { return inWords(String(name), t.getPropertyValue(name)); }; }
+      var v = t[k];
+      if (typeof v === "function") { return v.bind(t); }
+      return typeof k === "string" && typeof v === "string" ? inWords(dashed(k), v) : v;
+    }
+  });
+};
+// For a report: the computed value exactly as this browser writes it.
+give("rawStyle", function (el, prop) {
+  if (typeof el === "string") { el = document.querySelector(el); }
+  return el ? realStyle.call(window, el).getPropertyValue(prop) : "";
+});
+
 // The frame is closed off from this site, so the browser gives it no localStorage. It gets its own:
 // it works the same way, and the lesson page keeps what the page you see saved.
 function box(seed, kind) {
@@ -271,6 +324,8 @@ if (!TESTER) {
 // Questions from the lesson page. While checks run, nothing they print or break is reported.
 function answer(list, strings) {
   var out = [], errors = [];
+  quoted = texts(list);
+  known = {};
   checking = true;
   try {
     list.forEach(function (t) {

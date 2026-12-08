@@ -19,6 +19,42 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: "1.9.1",
+    date: "2026-12-08T18:45:00-05:00",
+    title: "The empty check boxes are explained and fixed. A second way to finish a lesson.",
+    summary: "Chrome 158 has a new word for an old CSS value, and three boxes of one lesson compared words. The boxes now ask the browser how it writes a value. A lesson also has a second button at the end: done, and back to the map.",
+    details: `
+### The empty boxes: found
+
+- The button **A box looks wrong? Copy a report** from version 1.9 gave the answer with the first report. Its test of the browser said: \`justify-content: flow-end (expected flex-end)\`.
+- What happened: Chrome 158 knows two new CSS words, \`flow-start\` and \`flow-end\`. They mean the same as \`flex-start\` and \`flex-end\`. When a page is asked which value an element has, Chrome 158 answers with the new word, also when you typed the old one. Your page looks the same. Only the answer has another word.
+- Three boxes in unit 3, lesson 3 compared that answer with the text \`flex-end\` or \`flex-start\`. So they stayed empty with correct code. The box "The hero is a column" does not look at these values, and it was ticked. That is the exact picture of both reports, of December 2 and of December 8.
+- No other lesson compares with these two words. That is why only this lesson was hit.
+
+### Why it took three versions
+
+- The test browsers here were Chrome 153 and Chrome 156. They still answer with the old word, so everything passed.
+- On December 6 the idea "the browser answers with another word" was written down, and put aside as unlikely. That was wrong.
+- Versions 1.8 and 1.9 fixed other weak spots in the boxes. Those were real, and they were not this one.
+
+### The fix
+
+- While the boxes are checked, the site no longer trusts that every browser uses the same word. For a keyword it asks the browser: how do you write \`flex-end\`? Then it compares with that. So a box works with the old word, with the new word, and with a word that a later browser may choose.
+- This is for keywords only. Sizes and colors are compared as before.
+- Your own code is not touched. A script of yours that asks for a computed value gets what the browser really says.
+- Every lesson, quick check and project was run twice: in a browser that answers the old way, and in one that answers like Chrome 158. All pass both times. The lesson checker keeps this second run as an option, for every unit that comes.
+- What was **not** possible: a test in Chrome 158 itself. It was not available here. The test used an older Chrome that was made to answer like Chrome 158. The report has two new lines that show it on your own browser: "a check for justify-content: flex-end passes", and the list of values your browser writes with another word.
+
+Keep typing \`flex-end\` in your CSS. Every browser knows it. \`flow-end\` is new, and older browsers do not know it.
+
+### Two ways to finish a lesson
+
+- **Mark lesson done and go to the next** is as before.
+- **Mark lesson done and go to the map** is new. It marks the lesson and takes you to the map, for when you want to stop there. The map shows the next lesson at the top, with a **Continue** button.
+- The last lesson of a unit has the same two buttons: open the unit project, or go to the map.
+`,
+  },
+  {
     version: "1.9",
     date: "2026-12-06T16:05:00-05:00",
     title: "Unit 5: JavaScript in the page. A result that stays where you scrolled. Boxes that measure right.",

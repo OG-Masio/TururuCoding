@@ -125,10 +125,11 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
   const scriptOnly = hasNoPage(lesson.answer);
   const passed = lesson.checks.length > 0 && lesson.checks.every((_, i) => checkResults[i]);
 
-  const finish = () => {
+  // Marks the lesson done, and goes on: to what comes next, or back to the map.
+  const finish = (to: "next" | "map") => {
     setLessonState(info.id, "done");
     saveCode(info.id, files);
-    go(next ? href.lesson(next.id) : href.project(info.unit.id));
+    go(to === "map" ? href.map() : next ? href.lesson(next.id) : href.project(info.unit.id));
   };
 
   const twistAnswer = (
@@ -283,9 +284,14 @@ function LessonView({ info, lesson }: { info: LessonInfo; lesson: Lesson }) {
                 </button>
               </>
             ) : (
-              <button type="button" className="btn btn--hi" onClick={finish}>
-                Mark lesson done{next ? " and go to the next" : " and open the unit project"}
-              </button>
+              <>
+                <button type="button" className="btn btn--hi" onClick={() => finish("next")}>
+                  Mark lesson done{next ? " and go to the next" : " and open the unit project"}
+                </button>
+                <button type="button" className="btn" onClick={() => finish("map")}>
+                  Mark lesson done and go to the map
+                </button>
+              </>
             )}
           </div>
           <p className="finish__nav row">

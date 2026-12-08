@@ -40,9 +40,10 @@ export function ComputerLesson({ info, lesson }: { info: LessonInfo; lesson: Les
     [lesson],
   );
 
-  const finish = () => {
+  // Marks the lesson done, and goes on: to what comes next, or back to the map.
+  const finish = (to: "next" | "map") => {
     setLessonState(info.id, "done");
-    go(next ? href.lesson(next.id) : href.project(info.unit.id));
+    go(to === "map" ? href.map() : next ? href.lesson(next.id) : href.project(info.unit.id));
   };
 
   const twistAnswer = (
@@ -168,9 +169,14 @@ export function ComputerLesson({ info, lesson }: { info: LessonInfo; lesson: Les
                 </button>
               </>
             ) : (
-              <button type="button" className="btn btn--hi" onClick={finish}>
-                Mark lesson done{next ? " and go to the next" : " and open the unit project"}
-              </button>
+              <>
+                <button type="button" className="btn btn--hi" onClick={() => finish("next")}>
+                  Mark lesson done{next ? " and go to the next" : " and open the unit project"}
+                </button>
+                <button type="button" className="btn" onClick={() => finish("map")}>
+                  Mark lesson done and go to the map
+                </button>
+              </>
             )}
           </div>
           <p className="finish__nav row">

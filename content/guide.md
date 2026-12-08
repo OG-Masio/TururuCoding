@@ -7,7 +7,7 @@ You do not have to struggle to learn. Every lesson gives you the finished answer
 3. **Copy it.** Type the answer into your editor. Typing it yourself is what makes it stick. If you are short on time, one button pastes it for you.
 4. **Twist it.** A small change to make by yourself: add one thing, rename one thing. The twist answer is right there, with the changed lines marked.
 
-Then you press **Mark lesson done** and go to the next one.
+Then you press **Mark lesson done**. There are two buttons for it: one takes you to the next lesson, the other takes you back to the map.
 
 No answer is ever hidden. If you would like one click between you and the twist answer, so you can try first, turn on *Fold the twist answer* in [Settings](#/settings).
 
